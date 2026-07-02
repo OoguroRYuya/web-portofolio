@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ExternalLink } from "lucide-react";
 
 export default function About() {
   return (
@@ -23,11 +24,11 @@ export default function About() {
 
         {/* Badges status */}
         <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4 text-[10px] md:text-xs text-emerald-600 dark:text-emerald-400 font-semibold select-none">
-          <span>[ ID: FZZYY ]</span>
+          <span>[ MUHAMMAD HAFIZH FENALDI ]</span>
           <span className="text-slate-400 dark:text-slate-700">|</span>
-          <span>[ STATUS ACTIVE ]</span>
+          <span>[ ACTIVE STUDENT ]</span>
           <span className="text-slate-400 dark:text-slate-700">|</span>
-          <span>[ ROLE CS UNDERGRAD ]</span>
+          <span>[ INFORMATICS ENGINEERING ]</span>
         </div>
       </div>
 
@@ -193,7 +194,51 @@ export default function About() {
 
           <div className="space-y-1">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between text-emerald-600 dark:text-emerald-400 font-bold">
-              <span>Cisco Networking Academy — Networking Basics</span>
+              <a
+                href="/certificates/ccna-switching-routing-wireless-essentials.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline flex items-center gap-1 group/link"
+              >
+                <span>Cisco Networking Academy — CCNA: Switching, Routing, and Wireless Essentials</span>
+                <ExternalLink size={10} className="opacity-60 group-hover/link:opacity-100 transition-opacity" />
+              </a>
+              <span className="text-[10px] text-slate-500 font-normal">Issued Jun 2026</span>
+            </div>
+            <p className="pl-4 text-slate-500 dark:text-slate-400 text-[11px] md:text-xs">
+              Credential validation for configuring VLANs, inter-VLAN routing, redundant networks, DHCP scopes, WLAN operations, and security best practices.
+            </p>
+          </div>
+
+          <div className="space-y-1 border-t border-[var(--border-color)] pt-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between text-emerald-600 dark:text-emerald-400 font-bold">
+              <a
+                href="/certificates/ccna-introduction-to-networks.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline flex items-center gap-1 group/link"
+              >
+                <span>Cisco Networking Academy — CCNA: Introduction to Networks</span>
+                <ExternalLink size={10} className="opacity-60 group-hover/link:opacity-100 transition-opacity" />
+              </a>
+              <span className="text-[10px] text-slate-500 font-normal">Issued May 2026</span>
+            </div>
+            <p className="pl-4 text-slate-500 dark:text-slate-400 text-[11px] md:text-xs">
+              Credential validation for network architectures, media, routing, IPv4/IPv6 subnetting, and foundational security configurations.
+            </p>
+          </div>
+
+          <div className="space-y-1 border-t border-[var(--border-color)] pt-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between text-emerald-600 dark:text-emerald-400 font-bold">
+              <a
+                href="/certificates/networking-basics.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline flex items-center gap-1 group/link"
+              >
+                <span>Cisco Networking Academy — Networking Basics</span>
+                <ExternalLink size={10} className="opacity-60 group-hover/link:opacity-100 transition-opacity" />
+              </a>
               <span className="text-[10px] text-slate-500 font-normal">Issued Jan 2026</span>
             </div>
             <p className="pl-4 text-slate-500 dark:text-slate-400 text-[11px] md:text-xs">
@@ -203,7 +248,15 @@ export default function About() {
 
           <div className="space-y-1 border-t border-[var(--border-color)] pt-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between text-emerald-600 dark:text-emerald-400 font-bold">
-              <span>Cisco Networking Academy — Introduction to Cybersecurity</span>
+              <a
+                href="/certificates/introduction-to-cybersecurity.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline flex items-center gap-1 group/link"
+              >
+                <span>Cisco Networking Academy — Introduction to Cybersecurity</span>
+                <ExternalLink size={10} className="opacity-60 group-hover/link:opacity-100 transition-opacity" />
+              </a>
               <span className="text-[10px] text-slate-500 font-normal">Issued Dec 2025</span>
             </div>
             <p className="pl-4 text-slate-500 dark:text-slate-400 text-[11px] md:text-xs">
@@ -213,13 +266,58 @@ export default function About() {
 
           <div className="space-y-1 border-t border-[var(--border-color)] pt-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between text-emerald-600 dark:text-emerald-400 font-bold">
-              <span>Samsung Innovation Campus (SIC) Batch 6 — AI Specialization</span>
+              <a
+                href="/certificates/samsung-innovation-campus-stage3.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline flex items-center gap-1 group/link"
+              >
+                <span>Samsung Innovation Campus (SIC) Batch 6 — Stage 3: AI Specialization</span>
+                <ExternalLink size={10} className="opacity-60 group-hover/link:opacity-100 transition-opacity" />
+              </a>
               <span className="text-[10px] text-slate-500 font-normal">Issued April 2025</span>
             </div>
             <p className="pl-4 text-slate-500 dark:text-slate-400 text-[11px] md:text-xs">
               Completion of Stage 3 Artificial Intelligence specialization, focusing on machine learning algorithms, NLP, and neural networks.
             </p>
           </div>
+
+          <div className="space-y-1 border-t border-[var(--border-color)] pt-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between text-emerald-600 dark:text-emerald-400 font-bold">
+              <a
+                href="/certificates/samsung-innovation-campus-stage2.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline flex items-center gap-1 group/link"
+              >
+                <span>Samsung Innovation Campus (SIC) Batch 6 — Stage 2: Coding &amp; Web/IoT/AI Basics</span>
+                <ExternalLink size={10} className="opacity-60 group-hover/link:opacity-100 transition-opacity" />
+              </a>
+              <span className="text-[10px] text-slate-500 font-normal">Issued March 2025</span>
+            </div>
+            <p className="pl-4 text-slate-500 dark:text-slate-400 text-[11px] md:text-xs">
+              Completion of Stage 2 intermediate coding, data structures, algorithm problem solving, and basic development pipelines.
+            </p>
+          </div>
+
+          <div className="space-y-1 border-t border-[var(--border-color)] pt-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between text-emerald-600 dark:text-emerald-400 font-bold">
+              <a
+                href="/certificates/samsung-innovation-campus-stage1.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline flex items-center gap-1 group/link"
+              >
+                <span>Samsung Innovation Campus (SIC) Batch 6 — Stage 1: Coding &amp; Algorithms</span>
+                <ExternalLink size={10} className="opacity-60 group-hover/link:opacity-100 transition-opacity" />
+              </a>
+              <span className="text-[10px] text-slate-500 font-normal">Issued Jan 2025</span>
+            </div>
+            <p className="pl-4 text-slate-500 dark:text-slate-400 text-[11px] md:text-xs">
+              Completion of Stage 1 programming basics, logic modeling, and introductory script analysis using Python and C/C++.
+            </p>
+          </div>
+
 
         </div>
       </section>
