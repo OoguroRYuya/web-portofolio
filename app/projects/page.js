@@ -135,16 +135,19 @@ export default function Projects() {
       pktLink: "/coworking-space.pkt",
       pdfLink: "/laporan-coworking.pdf",
     },
-    // {
-    //   id: "PROJ_13",
-    //   title: "Advanced Campus Network Implementation",
-    //   category: "Network Security",
-    //   desc: "Developed a secure hierarchical campus network topology featuring inter-department VLAN routing, dynamic DHCP scopes, and custom firewall ACL rules.",
-    //   tags: ["Cisco Packet Tracer", "DHCP Pools", "Inter-VLAN", "Firewall ACLs"],
-    //   icon: Layers,
-    //   isLarge: false,
-    //   link: "https://github.com/OoguroRYuya",
-    // },
+    {
+      id: "PROJ_13",
+      title: "Penerapan Jaringan untuk Institusi Pendidikan: Enterprise Campus Network",
+      category: "Network Engineering",
+      desc: "Designed and simulated a high-security enterprise network infrastructure for an educational institution (campus network) in Cisco Packet Tracer. Features structured hierarchical routing, multi-department VLAN segmentation, dynamic DHCP scope allocation, inter-department routing, and firewall Access Control Lists (ACLs) to secure academic and administrative traffic.",
+      tags: ["Cisco Packet Tracer", "VLAN Segmenting", "DHCP Scope Pools", "ACL Security", "Campus Network"],
+      icon: Shield,
+      isLarge: true,
+      image: "/institusi-pendidikan.png",
+      pktLink: "/institusi-pendidikan.pkt",
+      pdfLink: null,
+      hasButtons: true,
+    },
   ];
 
   return (
@@ -241,23 +244,29 @@ export default function Projects() {
                   </p>
 
                   {/* Custom Action Buttons */}
-                  <div className="flex flex-wrap gap-3 pt-2 select-none">
-                    <a
-                      href={project.pktLink}
-                      download
-                      className="px-3 py-1.5 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/5 hover:bg-[var(--accent)]/15 text-[var(--accent)] font-bold text-[10px] tracking-wider transition-all flex items-center gap-1.5 cursor-pointer z-10"
-                    >
-                      <span>DOWNLOAD_PKT</span>
-                    </a>
-                    <a
-                      href={project.pdfLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] tracking-wider transition-all flex items-center gap-1.5 cursor-pointer z-10"
-                    >
-                      <span>VIEW_REPORT_PDF</span>
-                    </a>
-                  </div>
+                  {(project.pktLink || project.pdfLink) && (
+                    <div className="flex flex-wrap gap-3 pt-2 select-none">
+                      {project.pktLink && (
+                        <a
+                          href={project.pktLink}
+                          download
+                          className="px-3 py-1.5 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/5 hover:bg-[var(--accent)]/15 text-[var(--accent)] font-bold text-[10px] tracking-wider transition-all flex items-center gap-1.5 cursor-pointer z-10"
+                        >
+                          <span>DOWNLOAD_PKT</span>
+                        </a>
+                      )}
+                      {project.pdfLink && (
+                        <a
+                          href={project.pdfLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] tracking-wider transition-all flex items-center gap-1.5 cursor-pointer z-10"
+                        >
+                          <span>VIEW_REPORT_PDF</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* Tags */}
