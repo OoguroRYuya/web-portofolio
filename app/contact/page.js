@@ -1,3 +1,4 @@
+import SectionLabel from "@/components/SectionLabel";
 import { profile } from "@/data/portfolio";
 
 export const metadata = {
@@ -13,10 +14,12 @@ const channels = [
 
 export default function Contact() {
   return (
-    <section className="contact">
+    <section className="contact grid-paper">
       <div className="container">
+        <SectionLabel n={1}>Contact</SectionLabel>
         <h1 className="display-s">Write to me directly</h1>
         <p className="lead">I am open to network, security and backend roles.</p>
+        <p className="status mono">available for internship — 2027</p>
         <a href={`mailto:${profile.email}`} className="contact__email">{profile.email}</a>
         <dl className="channels">
           {channels.map((channel) => (

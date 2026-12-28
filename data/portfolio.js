@@ -10,7 +10,7 @@ export const profile = {
   cv: "/resume.pdf",
 };
 
-// Source: public/laporan-coworking.pdf, sections 3 and 4.
+// Source: public/laporan-coworking.pdf, section 3 (config B).
 export const aclConfig = [
   "access-list 110 deny ip 192.168.30.0 0.0.0.255 192.168.20.0 0.0.0.255",
   "access-list 110 permit ip any any",
@@ -18,12 +18,43 @@ export const aclConfig = [
   "ip access-group 110 in",
 ];
 
+// Source: public/laporan-coworking.pdf, section 3 (config A).
+export const natConfig = [
+  "access-list 10 permit 192.168.0.0 0.0.255.255",
+  "ip nat inside source list 10 interface GigabitEthernet0/0/0 overload",
+  "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+];
+
+// Source: public/laporan-coworking.pdf, section 4. All eight tests; `home` marks the short list.
 export const aclTests = [
-  { test: "Coworking VLAN to staff VLAN", result: "Blocked", blocked: true },
-  { test: "Wi-Fi client to internal server", result: "Reachable" },
-  { test: "Internal subnet to ISP through NAT", result: "Reachable" },
-  { test: "Lookup of coworking.local", result: "Resolved" },
-  { test: "Interface change sent to Syslog", result: "Logged" },
+  { test: "Coworking VLAN to staff VLAN", result: "Blocked", key: true, home: true },
+  { test: "Client to its gateway", result: "Reachable" },
+  { test: "Wi-Fi client to internal server", result: "Reachable", home: true },
+  { test: "Internal subnet to ISP through NAT", result: "Reachable", home: true },
+  { test: "Lookup of coworking.local", result: "Resolved", home: true },
+  { test: "Complex PDU stress test", result: "No drops" },
+  { test: "Interface change sent to Syslog", result: "Logged", home: true },
+  { test: "Server ports over telnet", result: "Open" },
+];
+
+// Source: hpc-dashboard, backend/montecarlo.py, run().
+export const splitCode = [
+  "half = total_samples // 2",
+  "parts = [(config.COMPUTE_NODES[0], half, seed_base),",
+  "         (config.COMPUTE_NODES[1], total_samples - half, seed_base + 1)]",
+  "with ThreadPoolExecutor(max_workers=len(parts)) as pool:",
+  "    futures = [pool.submit(_run_on_node, n, s, seed, timeout)",
+  "               for n, s, seed in parts]",
+];
+
+// Source: NeuroAI, integration commit of 26 May 2026. It adds 14 routes; these are six of them.
+export const neuroRoutes = [
+  "POST /eeg/start",
+  "POST /eeg/stop",
+  "POST /eye-tracking/session/start",
+  "POST /eye-tracking/session/stop",
+  "POST /face/register",
+  "POST /face/verify",
 ];
 
 // Source: HPC dashboard job database, real mode, mean of 3 runs per cell.
@@ -33,26 +64,26 @@ export const speedup = [
   { samples: "200 million", one: "21.45 s", two: "11.66 s", speedup: "1.84×" },
 ];
 
+// `tone` colours the result chip: ok = passed or blocked as planned, cool = a measured number.
 export const caseStudies = [
   {
     slug: "coworking-network",
+    label: "Network design",
     title: "Coworking space network",
-    summary: "A Packet Tracer design for a space with about 150 active users.",
-    stack: "Five VLANs, NAT, WPA2, Syslog",
-    result: "Access to staff blocked",
+    summary: "Members, guests and staff share one building, but not each other’s data.",
+    stack: "VLANs, NAT, WPA2, Syslog",
+    result: "Staff VLAN blocked",
+    tone: "ok",
     image: {
       src: "/coworking-space.png",
       width: 1597,
       height: 672,
       alt: "Packet Tracer topology: ISP router, main router and core switch feeding staff, server, coworking and guest networks",
+      caption: "Coworking topology, five VLANs",
     },
-    facts: [
-      ["Problem", "Members, guests and staff share one building, but not each other’s data."],
-      ["Built", "Inter-VLAN routing on a layer 3 core switch, an ACL between tenants, and central Syslog."],
-      ["Result", "All eight tests passed in simulation, including the blocked path to staff."],
-      ["Limits", "One ISP link and no full QoS yet. The report lists both as next steps."],
-    ],
-    context: "Team of three, February to June 2026",
+    facts: [["VLANs", "5"], ["Active users", "about 150"], ["Tests passed", "8 of 8"], ["Team", "3 people"]],
+    note: "Simulated in Packet Tracer. It still has one ISP link and no full QoS; the report lists both as next steps.",
+    context: "February to June 2026",
     links: [
       { label: "Read the report", href: "/laporan-coworking.pdf" },
       { label: "Download the .pkt file", href: "/coworking-space.pkt", download: true },
@@ -60,61 +91,74 @@ export const caseStudies = [
   },
   {
     slug: "ssh-brute-force",
+    label: "Attack and defence",
     title: "SSH brute-force lab",
-    summary: "Attack and defence on an isolated lab network.",
+    summary: "I attacked a lab host, then made the network notice and shut the door.",
     stack: "Nmap, Hydra, Snort, Windows Firewall",
-    result: "Port filtered on re-test",
-    steps: [
-      ["Scan", "Nmap finds the open SSH service."],
-      ["Attack", "Hydra runs a dictionary attack on the login."],
-      ["Detect", "Snort matches the attack signature."],
-      ["Block", "A script adds the firewall rule, and the re-test times out."],
-    ],
+    result: "Port filtered",
+    tone: "ok",
+    facts: [["Scan", "Nmap"], ["Attack", "Hydra"], ["Detect", "Snort IDS"], ["Block", "Windows Firewall"]],
+    note: "Run on an isolated lab network. The re-test ended in connection timeouts.",
     context: "December 2025",
     links: [],
   },
   {
     slug: "hpc-dashboard",
+    label: "Parallel computing",
     title: "HPC cluster dashboard",
-    summary: "A web panel that monitors a three-node Docker cluster and runs parallel jobs on it.",
+    summary: "A web panel that monitors a three-node Docker cluster and splits jobs across it.",
     stack: "Flask, Docker, SSH, SQLite, React",
-    result: "1.84× faster on two nodes",
+    result: "1.84× faster",
+    tone: "cool",
     image: {
       src: "/hpc-analysis.png",
       width: 2880,
       height: 1800,
       alt: "The dashboard’s analysis page, with a bar chart and table of speedup per sample count",
+      caption: "Speedup page of the dashboard, 200 million samples",
     },
-    facts: [
-      ["Problem", "Checking three containers and their jobs took a separate terminal command each time."],
-      ["My part", "The Flask backend, the Docker and SSH integration, the job worker and the compute program."],
-      ["Result", "Two nodes finished 200 million samples in 11.66 s, against 21.45 s on one."],
-      ["Limits", "Both nodes share one physical host, so this is not a multi-host scaling claim."],
-    ],
-    context: "Team of three, November 2026",
+    facts: [["Cluster", "3 nodes"], ["Runs per cell", "3"], ["Team", "3 people"], ["My part", "Backend"]],
+    note: "I wrote the Flask backend, the Docker and SSH integration, the job worker and the compute program. Both nodes share one physical host, so this is not a multi-host scaling claim.",
+    context: "November 2026",
     links: [{ label: "See the code", href: "https://github.com/OoguroRYuya/hpc-dashboard" }],
   },
   {
     slug: "campus-network",
+    label: "Network design",
     title: "Enterprise campus network",
-    summary: "A segmented campus design with a firewall at the edge.",
-    stack: "Cisco ASA, wireless controller, DHCP, ACLs",
-    result: "Six VLANs, one firewall",
+    summary: "Admin, lecturers, labs and guests get separate access on one campus.",
+    stack: "Cisco ASA, wireless controller, ACLs",
+    result: "6 VLANs",
+    tone: "cool",
     image: {
       src: "/institusi-pendidikan.png",
       width: 841,
       height: 716,
       alt: "Packet Tracer topology: router, ASA firewall and core switch feeding admin, lecturer, wireless, lab and server networks",
+      caption: "Campus topology behind an ASA 5506-X",
     },
-    facts: [
-      ["Problem", "Admin, lecturers, labs and guests need separate access on one campus."],
-      ["Built", "Six VLANs behind an ASA 5506-X, with a wireless controller and DHCP, DNS and Syslog servers."],
-      ["Result", "Access lists control what each department can reach, in simulation."],
-    ],
+    facts: [["VLANs", "6"], ["Firewall", "ASA 5506-X"], ["Wireless", "Controller"], ["Servers", "DHCP, DNS, Syslog"]],
+    note: "Access lists control what each department can reach. Simulated in Packet Tracer.",
     context: "February to June 2026",
     links: [{ label: "Download the .pkt file", href: "/institusi-pendidikan.pkt", download: true }],
   },
 ];
+
+export const warnet = {
+  title: "Warnet Medan Empire",
+  desc: "Internet cafe network with OSPF, IPv6 and SSH limited to admin addresses. Team of three, 2025.",
+  image: {
+    src: "/medan-empire.png",
+    width: 957,
+    height: 652,
+    alt: "Packet Tracer topology: a central router linking the regular, VIP, VVIP and server rooms",
+    caption: "Internet cafe topology, four rooms",
+  },
+  links: [
+    { label: "Read the report", href: "/laporan-warnet.pdf" },
+    { label: "Download the .pkt file", href: "/medan-empire.pkt", download: true },
+  ],
+};
 
 export const moreProjects = [
   {
@@ -134,13 +178,6 @@ export const moreProjects = [
     desc: "Offline-first to-do and notes app with PIN-locked, AES-256 encrypted notes. In development.",
     stack: "React Native, SQLite, Firebase",
     href: "https://github.com/OoguroRYuya/WhatToDo",
-  },
-  {
-    title: "Warnet Medan Empire",
-    desc: "Internet cafe network with OSPF, IPv6 and SSH limited to admin addresses.",
-    stack: "Cisco Packet Tracer",
-    href: "/laporan-warnet.pdf",
-    extra: { label: ".pkt file", href: "/medan-empire.pkt" },
   },
   {
     title: "Infiltra-VR",
@@ -182,6 +219,7 @@ export const experience = [
     place: "Center for Teaching and Learning Innovation (PIPP), Universitas Padjadjaran",
     dates: "Apr to Jun 2026",
     desc: "I integrated the previous team's machine learning modules (EEG, eye tracking, face verification) into NeuroAI, a web app that monitors student focus.",
+    mark: "14 API routes",
   },
 ];
 
@@ -190,19 +228,22 @@ export const leadership = [
     role: "Project Manager",
     place: "Putra Putri MIPA 2025",
     dates: "Aug to Nov 2025",
-    desc: "Led a team of more than 20 through the faculty ambassador selection.",
+    desc: "Led the team through the faculty ambassador selection.",
+    mark: "20+ people",
   },
   {
     role: "Chairman",
     place: "Paguyuban Putra Putri MIPA",
     dates: "Nov 2024 to Dec 2025",
-    desc: "Ran the faculty ambassador organisation. 2nd runner-up in the 2024 selection.",
+    desc: "Ran the faculty ambassador organisation after placing in the 2024 selection.",
+    mark: "2nd runner-up",
   },
   {
     role: "Organizational Development Staff",
     place: "Himatif FMIPA Unpad",
     dates: "2024 to 2025",
     desc: "Best staff of the bureau, term 1 of 2024.",
+    mark: "Best staff",
   },
   {
     role: "Head of Catalisator Department",
@@ -217,24 +258,32 @@ export const education = [
     role: "Bachelor of Computer Science, Informatics",
     place: "Universitas Padjadjaran",
     dates: "2023 to 2027 (expected)",
-    desc: "GPA 3.79 of 4.00.",
+    mark: "GPA 3.79 / 4.00",
   },
   {
     role: "Mathematics and Natural Sciences",
     place: "MAN Insan Cendekia Kota Batam",
     dates: "2020 to 2023",
-    desc: "Final score 92.95 of 100.",
+    mark: "92.95 / 100",
   },
 ];
 
+// Each row names the work that proves it. `kind` says what a reader can open there.
 export const skills = [
-  ["Networking", "Cisco Packet Tracer, GNS3, VLANs, OSPF, NAT, ACLs, IPv6"],
-  ["Security", "Nmap, Wireshark, Hydra, Snort, firewall rules, applied cryptography"],
-  ["Backend", "Python, Flask, FastAPI, Node.js, PostgreSQL, MySQL, SQLite"],
-  ["Frontend", "Next.js, React, React Native, TypeScript, Tailwind CSS"],
-  ["Tools", "Docker, Linux, Git, Figma, Unity"],
-  ["Languages", "Indonesian (native), English (Universitas Padjadjaran English Language Test: 573, December 2026)"],
+  { skill: "VLANs, inter-VLAN routing, ACLs, NAT", proof: "Coworking space network", href: "/projects#coworking-network", kind: "Report" },
+  { skill: "Cisco ASA, wireless controller, DHCP", proof: "Enterprise campus network", href: "/projects#campus-network", kind: "Simulation" },
+  { skill: "OSPF, IPv6", proof: "Warnet Medan Empire", href: "/projects#more-work", kind: "Report" },
+  { skill: "Nmap, Hydra, Snort, firewall rules", proof: "SSH brute-force lab", href: "/projects#ssh-brute-force", kind: "Lab" },
+  { skill: "Classical ciphers, ElGamal, steganography", proof: "Cryptography coursework", href: "https://github.com/OoguroRYuya/230006-Kripto25", kind: "Code" },
+  { skill: "Python, Flask, SQLite, Docker, Linux", proof: "HPC cluster dashboard", href: "/projects#hpc-dashboard", kind: "Code" },
+  { skill: "FastAPI, Supabase", proof: "LangkahLegal", href: "https://github.com/LangkahLegal/LangkahLegal", kind: "Code" },
+  { skill: "React Native, TypeScript, Firebase", proof: "WhatToDo", href: "https://github.com/OoguroRYuya/WhatToDo", kind: "Code" },
+  { skill: "Unity, C#", proof: "Infiltra-VR", href: "https://github.com/luthfiarsd/Infiltra-VR", kind: "Code" },
 ];
+
+export const otherSkills = "GNS3, Wireshark, Node.js, Next.js, React, Tailwind CSS, PostgreSQL, MySQL, Git, Figma";
+
+export const languages = "Indonesian (native), English (Universitas Padjadjaran English Language Test: 573, December 2026)";
 
 export const certificates = [
   { title: "CCNA: Enterprise Networking, Security, and Automation", issuer: "Cisco Networking Academy", date: "Jul 2026", href: "/certificates/ccna-enterprise-networking-security-automation.pdf" },

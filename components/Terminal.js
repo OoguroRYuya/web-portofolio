@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { caseStudies, experience, profile, skills } from "@/data/portfolio";
+import { caseStudies, experience, otherSkills, profile, skills } from "@/data/portfolio";
+
+const PROMPT = "fizi@unpad:~$";
+
+const QUICK = ["projects", "skills", "contact", "help"];
 
 const HELP = [
   "whoami       who I am",
@@ -19,13 +23,13 @@ const answers = {
   whoami: [profile.name, "Informatics student, network and security", profile.location],
   projects: caseStudies.map((p) => `${p.title}: ${p.result}`),
   experience: experience.map((e) => `${e.role}, ${e.dates}`),
-  skills: skills.map(([group, list]) => `${group}: ${list}`),
+  skills: [...skills.map((row) => row.skill), otherSkills],
   contact: [profile.email, profile.linkedin, profile.github],
 };
 
 export default function Terminal() {
   const router = useRouter();
-  const [history, setHistory] = useState([{ cmd: "help", lines: HELP }]);
+  const [history, setHistory] = useState([{ cmd: "whoami", lines: answers.whoami }]);
   const [value, setValue] = useState("");
   const screenRef = useRef(null);
 
@@ -34,9 +38,8 @@ export default function Terminal() {
     el.scrollTop = el.scrollHeight;
   }, [history]);
 
-  const run = (event) => {
-    event.preventDefault();
-    const cmd = value.trim().toLowerCase();
+  const run = (input) => {
+    const cmd = input.trim().toLowerCase();
     setValue("");
     if (!cmd) return;
     if (cmd === "clear") {
@@ -58,31 +61,48 @@ export default function Terminal() {
 
   return (
     <div className="terminal">
-      <div className="terminal__screen" ref={screenRef} aria-live="polite" tabIndex={0} role="log" aria-label="Terminal output">
-        {history.map((entry, i) => (
-          <div key={i} className="terminal__entry">
-            <p className="terminal__cmd">$ {entry.cmd}</p>
-            {entry.lines.map((line) => (
-              <p key={line} className="terminal__line">{line}</p>
-            ))}
-          </div>
+      <div className="terminal__screen" ref={screenRef} tabIndex={0} role="group" aria-label="Terminal">
+        <div role="log" aria-label="Terminal output">
+          {history.map((entry, i) => (
+            <div key={i} className="terminal__entry">
+              <p><span className="terminal__prompt">{PROMPT}</span> {entry.cmd}</p>
+              {entry.lines.map((line) => (
+                <p key={line} className="terminal__line">{line}</p>
+              ))}
+            </div>
+          ))}
+        </div>
+        <form
+          className="terminal__form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            run(value);
+          }}
+        >
+          <label htmlFor="terminal-input">
+            <span className="visually-hidden">Command</span>
+            <span aria-hidden="true" className="terminal__prompt">{PROMPT}</span>
+          </label>
+          <span className="terminal__field">
+            <input
+              id="terminal-input"
+              name="command"
+              type="text"
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck="false"
+            />
+            {!value && <span aria-hidden="true" className="terminal__cursor" />}
+          </span>
+        </form>
+      </div>
+      <div className="terminal__quick" role="group" aria-label="Quick commands">
+        {QUICK.map((cmd) => (
+          <button key={cmd} type="button" onClick={() => run(cmd)}>{cmd}</button>
         ))}
       </div>
-      <form onSubmit={run} className="terminal__form">
-        <label htmlFor="terminal-input">Command</label>
-        <input
-          id="terminal-input"
-          name="command"
-          type="text"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          autoComplete="off"
-          autoCapitalize="none"
-          spellCheck="false"
-          placeholder="projects"
-        />
-        <button type="submit" className="btn">Run</button>
-      </form>
     </div>
   );
 }

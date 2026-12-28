@@ -1,32 +1,62 @@
+import Image from "next/image";
 import Link from "next/link";
+import Chip from "@/components/Chip";
+import Figure from "@/components/Figure";
+import SectionLabel from "@/components/SectionLabel";
+import SpecBlock from "@/components/SpecBlock";
 import Terminal from "@/components/Terminal";
+import TestTable from "@/components/TestTable";
 import Trail from "@/components/Trail";
-import { aclConfig, aclTests, caseStudies, experience, profile, speedup } from "@/data/portfolio";
+import { aclConfig, aclTests, caseStudies, experience, neuroRoutes, profile } from "@/data/portfolio";
+
+const [lead, ...rest] = caseStudies;
 
 export default function Home() {
-  const coworking = caseStudies.find((p) => p.slug === "coworking-network");
-
   return (
     <>
-      <section className="hero">
-        <div className="container">
-          <div className="hero__top">
-            <div>
-              <h1 className="display-s">Hafizh Fenaldi builds and tests secure networks</h1>
-              <p className="lead">Informatics student at Universitas Padjadjaran, with the full CCNA course track.</p>
-            </div>
+      <section className="hero grid-paper">
+        <div className="container hero__row">
+          <div>
+            <h1>Hafizh Fenaldi</h1>
+            <p className="lead">
+              I build and test secure networks. Informatics student at Universitas Padjadjaran, with the full CCNA course track.
+            </p>
             <div className="actions">
               <a href={profile.cv} className="btn btn--primary">Download CV</a>
               <Link href="/contact" className="btn">Contact me</Link>
             </div>
           </div>
-          <ul className="index">
-            {caseStudies.map((project) => (
+          <Terminal />
+        </div>
+      </section>
+
+      <section className="section section--first">
+        <div className="container">
+          <div className="head">
+            <SectionLabel n={1}>Projects</SectionLabel>
+            <h2>Built, then tested</h2>
+          </div>
+          <article className="lead-project">
+            <Figure n={1} image={lead.image} />
+            <div className="lead-project__text">
+              <Chip tone={lead.tone}>{lead.result}</Chip>
+              <h3><Link href={`/projects#${lead.slug}`}>{lead.title}</Link></h3>
+              <p>{lead.summary}</p>
+              <p className="mono muted">{lead.stack}</p>
+            </div>
+          </article>
+          <ul className="rows">
+            {rest.map((project) => (
               <li key={project.slug}>
-                <Link href={`/projects#${project.slug}`} className="index__row">
-                  <span className="index__title">{project.title}</span>
-                  <span className="index__stack">{project.stack}</span>
-                  <span className="index__result measured">{project.result}</span>
+                <Link href={`/projects#${project.slug}`} className="row">
+                  <span className="row__text">
+                    <span className="row__title">{project.title}</span>
+                    <span className="mono muted">{project.stack}</span>
+                  </span>
+                  {project.image && (
+                    <Image src={project.image.src} alt="" width={project.image.width} height={project.image.height} sizes="200px" className="row__thumb" />
+                  )}
+                  <span className="row__result"><Chip tone={project.tone}>{project.result}</Chip></span>
                 </Link>
               </li>
             ))}
@@ -34,88 +64,38 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" data-reveal="">
         <div className="container">
           <div className="head">
+            <SectionLabel n={2}>Test result</SectionLabel>
             <h2>Coworking devices cannot reach staff</h2>
-            <p className="lead">The rule that blocks them, and the tests that prove it.</p>
+            <p className="lead">One line on the core switch blocks them. The tests show that everything else still works.</p>
           </div>
-          <div className="panels panels--record">
-            <div className="panel panel--deep">
-              <h3>Rule on the core switch</h3>
-              <pre className="code" tabIndex={0}><code>{aclConfig.join("\n")}</code></pre>
+          <div className="proof">
+            <div className="proof__config">
+              <SpecBlock title="Core switch, ACL 110" lines={aclConfig} mark={1} />
               <p className="muted">VLAN 30 is coworking, VLAN 20 is staff. Simulated in Packet Tracer by a team of three.</p>
-              <a href={coworking.links[0].href}>Read the full report</a>
+              <a href={lead.links[0].href}>Read the full report</a>
             </div>
-            <div className="panel">
-              <table className="table">
-                <caption>Five of the eight tests in the report</caption>
-                <thead>
-                  <tr><th scope="col">Test</th><th scope="col">Result</th></tr>
-                </thead>
-                <tbody>
-                  {aclTests.map((row) => (
-                    <tr key={row.test} className={row.blocked ? "row--minus" : undefined}>
-                      <th scope="row">{row.test}</th>
-                      <td className="measured">{row.result}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <TestTable caption="Five of the eight tests in the report" tests={aclTests.filter((row) => row.home)} />
           </div>
         </div>
       </section>
 
-      <section className="band">
-        <div className="container reading-grid">
-          <div>
-            <p className="reading">1.84×</p>
-            <h2>Faster on two nodes</h2>
-            <p className="lead">My Flask backend splits a job across a Docker cluster and times it.</p>
-            <Link href="/projects#hpc-dashboard" className="btn">See how it works</Link>
-          </div>
-          <table className="table">
-            <caption>Mean of three runs, both nodes on one physical host</caption>
-            <thead>
-              <tr>
-                <th scope="col">Samples</th>
-                <th scope="col">One node</th>
-                <th scope="col">Two nodes</th>
-                <th scope="col">Speedup</th>
-              </tr>
-            </thead>
-            <tbody>
-              {speedup.map((row) => (
-                <tr key={row.samples}>
-                  <th scope="row">{row.samples}</th>
-                  <td className="measured">{row.one}</td>
-                  <td className="measured">{row.two}</td>
-                  <td className="measured">{row.speedup}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container split-head">
-          <div className="head">
-            <h2>Teaching and internship</h2>
-            <p className="lead">Two roles at my university in 2026.</p>
-            <Link href="/about">All experience and certificates</Link>
-          </div>
-          <Trail items={experience} />
-        </div>
-      </section>
-
-      <section className="section section--last">
+      <section className="section section--last" data-reveal="">
         <div className="container">
           <div className="head">
-            <h2>Or ask the terminal</h2>
+            <SectionLabel n={3}>Experience</SectionLabel>
+            <h2>Teaching and internship</h2>
           </div>
-          <Terminal />
+          <div className="proof">
+            <div className="proof__config">
+              <SpecBlock title="NeuroAI, 6 of the 14 routes I added" lines={neuroRoutes} />
+              <p className="muted">They connect the previous team’s machine learning modules to the web app.</p>
+              <Link href="/about">All experience and certificates</Link>
+            </div>
+            <Trail items={experience} marks={false} />
+          </div>
         </div>
       </section>
     </>

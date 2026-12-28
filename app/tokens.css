@@ -37,9 +37,9 @@
   --font-display: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-display);
   --font-outlier: var(--font-atkinson-mono), ui-monospace, monospace;
-  --radius-card: 10px;
+  --radius-card: 12px;
   --radius-pill: 6px;
-  --shadow-card: none;
+  --shadow-card: 0 1px 0 var(--color-rule), 0 12px 32px -16px oklch(0% 0 0 / 0.45);
   --tracking-display: -0.03em;
 }
 :root {
@@ -60,9 +60,7 @@
   --container: 1440px;
   --gutter: 64px;
   --gap-columns: 32px;
-  --section-gap-s: 120px;
-  --section-gap: 144px;
-  --section-gap-l: 176px;
+  --section-gap: 112px;
   --z-base: 1;
   --z-raised: 10;
   --z-dropdown: 100;
@@ -72,13 +70,15 @@
   --z-toast: 500;
   --z-tooltip: 600;
   --rule-hair: 1px;
-  --display-weight: 500;
+  --display-weight: 600;
+  --grid-line: color-mix(in oklab, var(--color-ink) 4%, transparent);
 }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 80px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 64px; --gap-columns: 16px; } }
 /* Light mode: Console "paper" colourway */
 :root[data-mode="light"] {
   color-scheme: light;
+  --shadow-card: 0 1px 0 var(--color-rule), 0 12px 32px -16px oklch(0% 0 0 / 0.2);
   --color-paper: oklch(98% 0.006 85);
   --color-paper-2: oklch(95.5% 0.007 85);
   --color-paper-3: oklch(93% 0.008 85);
