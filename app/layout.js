@@ -1,33 +1,43 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible_Mono, Host_Grotesk } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import MatrixBg from "@/components/MatrixBg";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const hostGrotesk = Host_Grotesk({
+  variable: "--font-host-grotesk",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const atkinsonMono = Atkinson_Hyperlegible_Mono({
+  variable: "--font-atkinson-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata = {
-  title: "Hafizh Portofolio",
-  description: "Portfolio of Muhammad Hafizh - CyberSecurity & Network Engineer, System admin, and Security Enthusiast.",
+  metadataBase: new URL("https://fzzyy.vercel.app"),
+  title: {
+    default: "Hafizh Fenaldi, network and security",
+    template: "%s, Hafizh Fenaldi",
+  },
+  description:
+    "Portfolio of Muhammad Hafizh Fenaldi, an informatics student at Universitas Padjadjaran who builds and tests secure networks.",
 };
+
+// Runs before first paint so a saved light mode never flashes dark.
+const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.mode="light"}catch{}`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark h-full antialiased scroll-smooth">
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-[var(--accent)]/20 selection:text-[var(--foreground)]`}>
-        <MatrixBg />
+    <html lang="en" className={`${hostGrotesk.variable} ${atkinsonMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
         <Header />
-        <main className="flex-1 flex flex-col justify-center items-center w-full z-10 relative">
-          {children}
-        </main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>
